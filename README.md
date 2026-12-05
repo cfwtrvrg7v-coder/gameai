@@ -1,4 +1,16 @@
+function gameAIResponse(message) {
+    let text = message.toLowerCase();
 
+    if (text.includes("valorant")) {
+        return "Evet bro! Hatta beni yapan kişi Mekaedgar efendi bu oyunu çok sever!";
+    }
+
+    if (text.includes("kim yaptı") || text.includes("yapımcın kim")) {
+        return "Beni yapan kişi Mekaedgar efendi, bro!";
+    }
+
+    return "Tabii bro! Sana nasıl yardımcı olabilirim?";
+}
 function gameAIResponse(message) {
     message = message.toLowerCase();
 
@@ -9,6 +21,7 @@ function gameAIResponse(message) {
     return "Tabii bro! Sana nasıl yardımcı olabilirim?";
 }
 <!DOCTYPE html>
+
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
@@ -31,7 +44,18 @@ header {
   background: #0b1830;
   padding: 24px;
   text-align: center;
-  border-bottom: 2px solid #168cff;
+  border-bottom: 2px solid #function gameAIResponse(message) {
+    let text = message.toLowerCase();
+
+    if (text.includes("valorant")) {
+        return "Evet bro! Hatta beni yapan kişi Mekaedgar efendi bu oyunu çok sever!";
+    }
+
+    if (text.includes("kim yaptı") || text.includes("yapımcın kim")) {
+        return "Beni yapan kişi Mekaedgar efendi, bro!";
+    }
+
+    return "Tabii bro! Sana nasıl yardımcı olabilirim?";
 }
 
 header h1 {
