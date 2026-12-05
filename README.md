@@ -256,3 +256,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 </body>
 </html>
+<footer>
+  <p>© 2026 GAMEAI</p>
+  <p>Developed by <strong>MEKAEDGAR</strong></p>
+</footer>
