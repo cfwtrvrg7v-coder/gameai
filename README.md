@@ -1,3 +1,10 @@
+<!DOCTYPE html>
+if (
+    text.includes("ben kimim") ||
+    text.includes("ben kim")
+) {
+    return "Sen bir kullanıcısın, bro! 😎";
+}
 function gameAIResponse(message) {
     let text = message.toLowerCase();
 
