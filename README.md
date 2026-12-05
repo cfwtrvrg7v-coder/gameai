@@ -27,7 +27,6 @@ function gameAIResponse(message) {
 
     return "Tabii bro! Sana nasıl yardımcı olabilirim?";
 }
-<!DOCTYPE html>
 
 <html lang="tr">
 <head>
