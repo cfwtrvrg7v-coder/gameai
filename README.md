@@ -1,4 +1,12 @@
+function gameAIResponse(message) {
+    message = message.toLowerCase();
 
+    if (message.includes("kim yaptı") || message.includes("yapımcın kim")) {
+        return "Beni yapan kişi Mekaedgar efendi, bro! 😎";
+    }
+
+    return "Tabii bro! Sana nasıl yardımcı olabilirim?";
+}
 <!DOCTYPE html>
 <html lang="tr">
 <head>
