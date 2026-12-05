@@ -1,3 +1,4 @@
+
 function gameAIResponse(message) {
     message = message.toLowerCase();
 
