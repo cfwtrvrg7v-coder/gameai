@@ -3,81 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GameAI</title>
+<title>GAMEAI</title>
 <style>
+* { box-sizing: border-box; }
 body {
-  background: #030817;
+  margin: 0;
+  background: #050914;
   color: white;
-  font-family: Arial;
-  text-align: center;
-  padding: 25px;
+  font-family: Arial, sans-serif;
 }
-h1 { color: #08aaff; font-size: 42px; }
-button, input {
+header {
+  padding: 22px;
+  text-align: center;
+  background: #0a1428;
+  border-bottom: 1px solid #087dce;
+}
+h1 { color: #24aaff; margin: 0; }
+header p { color: #8ca8c9; }
+main { max-width: 650px; margin: auto; padding: 20px; }
+.welcome {
+  background: #101e35;
+  border: 1px solid #087dce;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+h2 { color: #36baff; }
+button {
+  background: #087dce;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  margin: 4px;
+}
+button:hover { background: #159eff; }
+#chat {
+  height: 300px;
+  overflow-y: auto;
+  background: #091326;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 15px 0;
+}
+.msg {
+  padding: 11px;
+  margin: 9px 0;
+  border-radius: 10px;
+  background: #142746;
+  line-height: 1.5;
+}
+.user { border-left: 3px solid #159eff; }
+.ai { border-left: 3px solid #36baff; }
+.input-area { display: flex; gap: 8px; }
+input {
+  flex: 1;
+  min-width: 0;
   padding: 13px;
   border-radius: 10px;
-  border: 1px solid #08aaff;
-  margin: 5px;
-}
-button {
-  background: #0879e8;
+  border: 1px solid #087dce;
+  background: #101e35;
   color: white;
+  font-size: 16px;
 }
-.panel {
-  background: #071b36;
-  padding: 20px;
-  border-radius: 15px;
-  margin-top: 20px;
-}
+footer { text-align: center; color: #7186a5; padding: 20px; }
 </style>
 </head>
 <body>
-<h1>GAMEAI</h1>
-<p>Senin kişisel oyun asistanın!</p>
+<header>
+  <h1>GAMEAI</h1>
+  <p>YOUR ULTIMATE GAMING AI</p>
+</header>
 
-<div class="panel">
-<h2>Oyununu seç</h2>
-<select id="game">
-<option>Minecraft</option>
-<option>Fortnite</option>
-<option>EA SPORTS FC</option>
-<option>Rocket League</option>
-<option>VALORANT</option>
-</select>
-</div>
+<main>
+  <div class="welcome">
+    <h2>Merhaba, oyuncu!</h2>
+    Ben GameAI. Oyunlar hakkında konuşabilir,
+    öneriler alabilir ve oyunları keşfedebilirsin.
+  </div>
 
-<div class="panel">
-<h2>GameAI ile sohbet</h2>
-<div id="answer">Merhaba! Sana nasıl yardımcı olabilirim?</div>
-<input id="question" placeholder="Sorunu yaz...">
-<button onclick="ask()">Gönder</button>
-<button onclick="voice()">🎤 Konuş</button>
-</div>
+  <h2>Oyun kategorileri</h2>
+  <button onclick="ask('PS5 oyunları öner')">PS5</button>
+  <button onclick="ask('Ücretsiz oyunlar öner')">Ücretsiz oyunlar</button>
+  <button onclick="ask('Eğitici oyunlar öner')">Eğitici oyunlar</button>
+  <button onclick="ask('Co-op oyunlar öner')">Co-op</button>
+
+  <h2>GameAI ile sohbet</h2>
+  <div id="chat">
+    <div class="msg ai">
+      Merhaba! Ben GameAI. Bana oyunlarla ilgili
+      istediğin soruyu sorabilirsin!
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input id="question" placeholder="Bir şey sor..." />
+    <button onclick="send()">Gönder</button>
+  </div>
+</main>
+
+<footer>GAMEAI © 2026</footer>
 
 <script>
-function ask() {
- const game = document.getElementById("game").value;
- const q = document.getElementById("question").value;
- if(!q.trim()) return;
- document.getElementById("answer").innerText =
- game + " hakkında sorun: " + q +
- "\nGameAI: Sorunu aldım! Daha gelişmiş cevaplar için yapay zekâ bağlantısı eklenecek.";
+function ask(text) {
+  document.getElementById("question").value = text;
+  send();
 }
-function voice() {
- const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
- if(!SR) {
-  alert("Ses tanıma bu tarayıcıda desteklenmiyor.");
-  return;
- }
- const r = new SR();
- r.lang = "tr-TR";
- r.onresult = e => {
-  document.getElementById("question").value =
-  e.results[0][0].transcript;
- };
- r.start();
+
+function send() {
+  const input = document.getElementById("question");
+  const chat = document.getElementById("chat");
+  const q = input.value.trim();
+  if (!q) return;
+
+  chat.innerHTML += '<div class="msg user"></div>';
+  chat.lastElementChild.textContent = q;
+
+  const reply = getAnswer(q);
+  chat.innerHTML += '<div class="msg ai"></div>';
+  chat.lastElementChild.textContent = reply;
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
 }
+
+function getAnswer(q) {
+  q = q.toLocaleLowerCase("tr");
+
+  if (q.includes("merhaba") || q.includes("selam"))
+    return "Merhaba! Bugün hangi oyunları keşfediyoruz?";
+
+  if (q.includes("ücretsiz"))
+    return "Ücretsiz oyunlar için PlayStation Store'un ücretsiz oyunlar bölümüne bakabilirsin. Oyunların çevrimiçi özelliklerinde PS Plus gerekebilir.";
+
+  if (q.includes("ps5"))
+    return "PS5 için Astro's Playroom, Fall Guys ve Rocket League gibi oyunları inceleyebilirsin.";
+
+  if (q.includes("eğitici") || q.includes("matematik"))
+    return "Eğitici oyunlar öğrenmeyi eğlenceli hale getirir. Matematik ve bulmaca oyunlarını deneyebilirsin.";
+
+  if (q.includes("co-op"))
+    return "Co-op oyunlar arkadaşlarınla birlikte oynamanı sağlar. Ücretsiz seçenekleri de araştırabiliriz.";
+
+  if (q.includes("fortnite"))
+    return "Fortnite bir battle royale oyunudur. Farklı oyun modları da bulunur.";
+
+  return "Güzel soru! Ben şu anda temel cevaplar verebilen bir GameAI prototipiyim. Gerçek yapay zekâ bağlantısını sonraki aşamada ekleyeceğiz.";
+}
+
+document.getElementById("question").addEventListener("keydown", e => {
+  if (e.key === "Enter") send();
+});
 </script>
 </body>
 </html>
-
