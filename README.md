@@ -268,3 +268,16 @@ document.addEventListener("DOMContentLoaded", function() {
   <p>© 2026 GAMEAI</p>
   <p>Developed by <strong>MEKAEDGAR</strong></p>
 </footer>
+function gameAIResponse(message) {
+    message = message.toLowerCase();
+
+    if (message.includes("kim yaptı") || message.includes("yapımcın kim")) {
+        return "Beni yapan kişi Mekaedgar efendi, bro! 😎";
+    }
+
+    if (message.includes("valorant")) {
+        return "Evet bro! Hatta beni yapan kişi Mekaedgar efendi bu oyunu çok sever! 🎮";
+    }
+
+    return "Tabii bro! Sana nasıl yardımcı olabilirim?";
+}
